@@ -114,7 +114,7 @@ console.log("#list_up의 자식 요소 개수는? - " + listElementTotal+"개");
 </code></pre>
 - #list_up의 childNodes에는 요소 노드인 li뿐만 아닌 텍스트 노드까지 포함됩니다
 - 파이어폭스나 기타 브라우저들은 띄어쓰기나 줄 바꿈을 텍스트 노드(text node)로 취급합니다  
-  ---> 요소와 요소 사이의 줄바꿈을 text 요소로 인지 = 11개
+  ---> 요소와 요소 사이의 줄바꿈을 text 노드로 인지 = 11개
 
 <pre><code>
 var listUp = document.getElementById("list_up");
