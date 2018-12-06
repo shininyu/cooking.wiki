@@ -91,7 +91,10 @@ HTML DOM에서 노드 간의 관계는 다음과 같은 프로퍼티로 정의�
 <pre><code>
 var listParent = document.getElementById("even");
 var listfind = listParent.parentNode;
-console.log("#listParemt의 부모 노드는? - " + listfind);
+console.log(listfind);
+
+var listAnother = listParent.parentElement;
+console.log(listAnother);
 
 </code></pre>
 
@@ -112,7 +115,11 @@ console.log("#list_up의 자식 요소 개수는? - " + listElementTotal+"개");
 - #list_up의 childNodes에는 요소 노드인 li뿐만 아닌 텍스트 노드까지 포함됩니다
 - 파이어폭스나 기타 브라우저들은 띄어쓰기나 줄 바꿈을 텍스트 노드(text node)로 취급합니다  
   ---> 요소와 요소 사이의 줄바꿈을 text 요소로 인지 = 11개
+
 <pre><code>
+var listUp = document.getElementById("list_up");
+var listNode = listUp.childNodes;
+
 for (var i = 0; i < listNode.length; i++) {
   var listgroup =  listNode.item(i);
   console.log(listNode.item(i));
@@ -123,7 +130,10 @@ for (var i = 0; i < listNode.length; i++) {
 ### 3.2.3 firstChild: 첫 번째 자식 노드
 
 <pre><code>
+var listUp = document.getElementById("list_up");
+var listNode = listUp.childNodes;
 
+var firstKids = 
 </code></pre>
  
 ### 3.2.4 lastChild: 마지막 자식 노드
