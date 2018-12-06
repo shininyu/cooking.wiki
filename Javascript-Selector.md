@@ -133,18 +133,44 @@ for (var i = 0; i < listNode.length; i++) {
 var listUp = document.getElementById("list_up");
 var listNode = listUp.childNodes;
 
-var firstKids = 
+var firstKids = listUp.firstChild; //ul요소와 li요소 사이의 text노드
+console.log(firstKids);
+
+var firstSon = listUp.firstElementChild; //첫 번째 li
+console.log(firstSon);
+
 </code></pre>
  
 ### 3.2.4 lastChild: 마지막 자식 노드
 
-<pre><code></code></pre>
+<pre><code>
+var listUp = document.getElementById("list_up");
+var listNode = listUp.childNodes;
+
+var lastKids = listUp.lastChild;
+console.log(lastKids);
+
+ver lastDaughter = listUp.lastElementChild;
+console.log(lastDaughter);
+
+</code></pre>
 
 ### 3.2.5 nextSibling: 다음 형제 노드
 
-<pre><code></code></pre>
+<pre><code>
+var listUp = document.getElementById("list_up");
+var listNode = listUp.childNodes;
+
+listUp.firstChild.nextSibling.style.color = "blue";
+
+</code></pre>
  
 ### 3.2.6 previousSibling: 이전 형제 노드
 
-<pre><code></code></pre>
+<pre><code>
+var listUp = document.getElementById("list_up");
+var listNode = listUp.childNodes;
+
+listUp.lastChild.previousSibling.style.color = "green"; 
+</code></pre>
 
