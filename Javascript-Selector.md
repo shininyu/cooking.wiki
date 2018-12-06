@@ -121,7 +121,6 @@ var listUp = document.getElementById("list_up");
 var listNode = listUp.childNodes;
 
 for (var i = 0; i < listNode.length; i++) {
-  var listgroup =  listNode.item(i);
   console.log(listNode.item(i));
 }
 
