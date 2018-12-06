@@ -98,7 +98,7 @@ console.log(listAnother);
 
 </code></pre>
 
-### 3.2.2. childNode: 자식 노드 리스트
+### 3.2.2. childNode: 자식 노드
  
 <pre><code>
 var listUp = document.getElementById("list_up");
