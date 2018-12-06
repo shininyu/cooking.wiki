@@ -75,7 +75,7 @@ console.log(otherElement);
 </code></pre>
 
 # 3. 노드(node)로의 접근
-HTML DON은 노드(node)라고 불리는 계층적 단위에 정보를 저장하고 있습니다. HTML DOM은 이러한 노드들을 정의하고, 그들 사이의 관계를 설명해 주는 역할을 합니다. 이러한 노드들의 집합을 노드 트리라고 불리며 노드 트리는 최상위 레벨인 루트 노드(root node)로부터 시작하여, 가장 낮은 레벨인 텍스트 노드까지 뻗어 내려갑니다.
+HTML DOM은 노드(node)라고 불리는 계층적 단위에 정보를 저장하고 있습니다. HTML DOM은 이러한 노드들을 정의하고, 그들 사이의 관계를 설명해 주는 역할을 합니다. 이러한 노드들의 집합을 노드 트리라고 불리며 노드 트리는 최상위 레벨인 루트 노드(root node)로부터 시작하여, 가장 낮은 레벨인 텍스트 노드까지 뻗어 내려갑니다.
 
 ## 3.1 DOM 이란?
 DOM은 Document Object Model의 약자로 문서 객체 모델을 의미합니다. 문서 객체 모델은 XML이나 HTML 문서에 접근하기 위한 일종의 인터페이스입니다. 이 객체 모델은 문서 내의 모든 요소를 정의하고, 각각의 요소에 접근하는 방법을 제공합니다.
@@ -102,14 +102,29 @@ var listUp = document.getElementById("list_up");
 var listNode = listUp.childNodes;
 console.log("#list_up의 자식 노드 개수는? - " + listNode.length +"개");
 
+var listElement = listUp.children;
+console.log("#list_up의 자식 요소 개수는? - " + listElement.length + "개");
+
+var listElementTotal = listUp.childElementCount;
+console.log("#list_up의 자식 요소 개수는? - " + listElementTotal+"개");
+
 </code></pre>
-- #list_up의 childNodes에는 li뿐만 아닌 li의 자식 노드인 텍스트 노드까지 포함됩니다 --> 예상 자식 노드 개수: 10 개
+- #list_up의 childNodes에는 요소 노드인 li뿐만 아닌 텍스트 노드까지 포함됩니다
 - 파이어폭스나 기타 브라우저들은 띄어쓰기나 줄 바꿈을 텍스트 노드(text node)로 취급합니다  
-  ---> ul 시작 태그와 첫 번째 li 요소 사이의 indent를 text 요소로 인지 = 11개
+  ---> 요소와 요소 사이의 줄바꿈을 text 요소로 인지 = 11개
+<pre><code>
+for (var i = 0; i < listNode.length; i++) {
+  var listgroup =  listNode.item(i);
+  console.log(listNode.item(i));
+}
+
+</code></pre>
 
 ### 3.2.3 firstChild: 첫 번째 자식 노드
 
-<pre><code></code></pre>
+<pre><code>
+
+</code></pre>
  
 ### 3.2.4 lastChild: 마지막 자식 노드
 
