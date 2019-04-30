@@ -77,4 +77,21 @@ console.log(generatorObj1.next()); // 세 번째 호출 {value: undefined, done:
 
 # 2. 제너레이터 활용
 ## 2.1. 비동기 처리
-제너레이터를 사용해 비동기 처리를 동기 처리처럼 구현할 수 있습니다. 다시 말해 비동기 처리 함수가 처리 결과를 반환하도록 구현할 수 있습니다.
+제너레이터를 사용해 비동기 처리를 동기 처리처럼 구현할 수 있습니다. 다시 말해 비동기 처리 함수가 처리 결과를 반환하도록 구현할 수 있습니다.<br/>
+<pre><code>
+function getUsers(genObj, username) {
+    fetch(`https://api.github.com/users/${username}`)
+    .then(res => res.json())
+    // 1. 제너레이터 객체에 비동기 처리 결과를 전달
+    .then(user => genObj.next(user.name, user.id));
+}
+
+// 제너레이터 객체 생성
+const g = (function* (){
+    let user;
+    // 2. 비동기 처리 함수가 결과를 반환
+    // 비동기 처리의 순서가 보장됨
+    user = yield getUser(g, 'jeresig');
+    console.log(user);
+})
+</code></pre>
