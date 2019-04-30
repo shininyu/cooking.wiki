@@ -48,11 +48,11 @@ func1();
 
 ## 1.3. 제너레이터 함수의 특징
 제너레이터 함수는 일반 함수와는 다른 독특한 동작을 합니다. 제너레이터 함수는 일반 함수와 같이 함수의 코드 블록을 한 번에 실행하지 않고 함수 코드 블록의 실행을 일시 중지했다가 필요한 시점에 재시작할 수 있는 특수한 함수입니다.<br /><br />
-제너레이터 함수 정의는 function* 키워드를 통해 할 수 있습니다.<br />
+제너레이터 함수는 function* 키워드로 선언합니다. 그리고 하나 이상의 yield 문을 포함합니다. <br />
 1. 제너레이터는 이터러블(iterable)이면서 동시에 이터레이터(iterator)인 객체입니다.
 2. 제너레이터 함수가 생성한 제너레이터는 Symbol.iterator 메소드를 소유한 이터러블입니다.
 3. 제너레이터는 next 메소드를 소유합니다.
-4. next 메소드를 호출하면 value, done 프로퍼티를 갖는 이터레이터 리절트 객체를 반환합니다.
+4. next 메소드를 호출하면 **value**(_yield문이 반환한 값_), **done 프로퍼티**(_제너레이터 함수 내 모든 yield문이 실행되었는지를 나타내는 boolean 타입의 값_)를 갖는 이터레이터 리절트 객체를 반환합니다.
 <pre><code>//제너레이터 함수 정의
 function* counter(){
     console.log('첫 번째 호출');
@@ -71,3 +71,6 @@ console.log(generatorObj1.next()); // 첫 번째 호출 {value: 1, done: false}
 console.log(generatorObj1.next()); // 두 번째 호출 {value: 2, done: false}
 console.log(generatorObj1.next()); // 세 번째 호출 {value: undefined, done: true}
 </code></pre>
+제너레이터 함수를 호출하면 제너레이터 함수의 코드 블록이 실행되는 것이 아니라 제너레이터 객체를 반환합니다.<br/><br/>
+제너레이터 객체는 이터러블이며 동시에 이터레이터입니다. 따라서 next 메소드를 호출하기 위해 Symbol.iterator 메소드로 이터레이터를 별도로 생성할 필요가 없습니다. <br/><br/>
+제너레이터 함수가 생성한 제너레이터 객체의 next 메소드를 호출하면 처음 만나는 yield 문까지 실행되고 일시 중단(suspend)됩니다.<br/> 또 다시 next 메소드를 호출하면 중단된 위치에서 다시 실행(resume)이 시작하여 다음 만나는 yield 문까지 실행되고 또 다시 일시 중단됩니다.<br/><br/>
