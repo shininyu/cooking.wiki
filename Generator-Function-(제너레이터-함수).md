@@ -51,27 +51,16 @@ func1();
 제너레이터 함수 정의는 function* 키워드를 통해 할 수 있습니다.
 <pre><code>//제너레이터 함수 정의
 function* counter(){
-    for(const v of [1, 2, 3]) yield v;
-    // => yield* [1, 2, 3]
+    console.log('첫 번째 호출');
+    yield 1;                  // 첫 번째 호출 시에 이 지점까지 실행됩니다.
+    console.log('두 번째 호출');
+    yield 2;                  // 두 번째 호출 시에 이 지점까지 실행됩니다.
+    console.log('세 번째 호출'); // 세 번째 호출 시에 이 지점까지 실행됩니다.
 }
 
-//제너레이터 함수를 호출하면 제너레이터를 반환한다.
-let generatorObj = counter();
+const generatorObj1 = counter();
 
-//제너레이터는 이터러블이다.
-console.log(Symbol.iterator in generatorObj); //true
-
-for(const i of generatorObj){
-    console.log(i); // 1 2 3
-}
-
-generatorObj = counter();
-
-//제너레이터는 이터레이터이다.
-console.log('next' in generatorObj); //true
-
-console.log(generatorObj.next()); //{value: 1, done: false}
-console.log(generatorObj.next()); //{value: 2, done: false}
-console.log(generatorObj.next()); //{value: 3, done: false}
-console.log(generatorObj.next()); //{value: undefined, done: true}
+console.log(generatorObj1.next()); // 첫 번째 호출 {value: 1, done: false}
+console.log(generatorObj1.next()); // 두 번째 호출 {value: 2, done: false}
+console.log(generatorObj1.next()); // 세 번째 호출 {value: undefined, done: true}
 </code></pre>
