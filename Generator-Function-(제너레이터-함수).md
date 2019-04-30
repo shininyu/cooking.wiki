@@ -93,4 +93,12 @@ const g = (function* (){
     user = yield getUser(g, 'jeresig');
     console.log(user);
 }());
+
+//g.next();
 </code></pre>
+
+1. 비동기 처리가 완료되면 next 메소드를 통해 제너레이터 객체에 비동기 처리 결과를 전달
+2. 제너레이터 객체에 전달된 비동기 처리 결과는 user 변수에 할당
+
+### 2.1.1. async/await로 구현
+비동기 처리를 동기 처리처럼 구현할 수 있는 async/await가 ES7에 도입되었습니다.
