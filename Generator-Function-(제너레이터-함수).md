@@ -64,6 +64,9 @@ function* counter(){
 
 const generatorObj1 = counter();
 
+console.log(Symbol.iterator in generatorObj1); // true
+console.log('next' in generatorObj1); // true
+
 console.log(generatorObj1.next()); // 첫 번째 호출 {value: 1, done: false}
 console.log(generatorObj1.next()); // 두 번째 호출 {value: 2, done: false}
 console.log(generatorObj1.next()); // 세 번째 호출 {value: undefined, done: true}
