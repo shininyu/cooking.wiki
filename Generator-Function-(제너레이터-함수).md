@@ -47,4 +47,31 @@ func1();
 </code></pre>
 
 ## 1.3. 제너레이터 함수의 특징
-제너레이터 함수는 일반 함수와는 다른 독특한 동작을 합니다. 제너레이터 함수는 일반 함수와 같이 함수의 코드 블록을 한 번에 실행하지 않고 함수 코드 블록의 실행을 일시 중지했다가 필요한 시점에 재시작할 수 있는 특수한 함수입니다.
+제너레이터 함수는 일반 함수와는 다른 독특한 동작을 합니다. 제너레이터 함수는 일반 함수와 같이 함수의 코드 블록을 한 번에 실행하지 않고 함수 코드 블록의 실행을 일시 중지했다가 필요한 시점에 재시작할 수 있는 특수한 함수입니다.<br /><br />
+제너레이터 함수 정의는 function* 키워드를 통해 할 수 있습니다.
+<pre><code>//제너레이터 함수 정의
+function* counter(){
+    for(const v of [1, 2, 3]) yield v;
+    // => yield* [1, 2, 3]
+}
+
+//제너레이터 함수를 호출하면 제너레이터를 반환한다.
+let generatorObj = counter();
+
+//제너레이터는 이터러블이다.
+console.log(Symbol.iterator in generatorObj); //true
+
+for(const i of generatorObj){
+    console.log(i); // 1 2 3
+}
+
+generatorObj = counter();
+
+//제너레이터는 이터레이터이다.
+console.log('next' in generatorObj); //true
+
+console.log(generatorObj.next()); //{value: 1, done: false}
+console.log(generatorObj.next()); //{value: 2, done: false}
+console.log(generatorObj.next()); //{value: 3, done: false}
+console.log(generatorObj.next()); //{value: undefined, done: true}
+</code></pre>
