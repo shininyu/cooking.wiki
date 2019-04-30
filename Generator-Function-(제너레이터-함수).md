@@ -91,7 +91,7 @@ const g = (function* (){
     // 2. 비동기 처리 함수가 결과를 반환
     // 비동기 처리의 순서가 보장됨
     user = yield getUser(g, 'jeresig');
-    console.log(user);
+    console.log("generator function 활용" + user);
 }());
 
 //g.next();
@@ -104,3 +104,17 @@ const g = (function* (){
 비동기 처리를 동기 처리처럼 구현할 수 있는 async/await가 ES7에 도입되었습니다.<br/><br/>
 async 함수에는 await식이 포함될 수 있습니다. <br/>이 식은 **async 함수의 실행을 일시 중지하고 전달된 Promise의 해결을 기다린 다음, async 함수의 실행을 다시 시작하고 완료 후 값을 반환**하도록 합니다.<br/><br/>
 await 키워드는 async 함수에서만 유효합니다. async 함수의 본문 외부에서 사용할 경우에는 SyntaxError가 발생합니다.
+<pre><code>function getUsers(username){
+    return fetch(`https://api.github.com/users/${username}`)
+    .then(res => res.json())
+    .then(user => user.name);
+}
+
+async function getUsersAll(){
+    let user;
+    user = await getUsers('ahejlsberg');
+    console.log("async&await 활용" + user);
+}
+
+//getUsersAll();
+</code></pre>
