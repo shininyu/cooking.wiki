@@ -93,5 +93,5 @@ const g = (function* (){
     // 비동기 처리의 순서가 보장됨
     user = yield getUser(g, 'jeresig');
     console.log(user);
-})
+}());
 </code></pre>
