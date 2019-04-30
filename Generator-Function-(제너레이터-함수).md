@@ -91,7 +91,7 @@ const g = (function* (){
     // 2. 비동기 처리 함수가 결과를 반환
     // 비동기 처리의 순서가 보장됨
     user = yield getUser(g, 'jeresig');
-    console.log("generator function 활용" + user);
+    console.log("generator function 활용 " + user);
 }());
 
 //g.next();
@@ -113,7 +113,7 @@ await 키워드는 async 함수에서만 유효합니다. async 함수의 본문
 async function getUsersAll(){
     let user;
     user = await getUsers('ahejlsberg');
-    console.log("async&await 활용" + user);
+    console.log("async&await 활용 " + user);
 }
 
 //getUsersAll();
