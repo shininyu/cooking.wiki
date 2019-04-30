@@ -82,8 +82,7 @@ console.log(generatorObj1.next()); // 세 번째 호출 {value: undefined, done:
     fetch(`https://api.github.com/users/${username}`)
     .then(res => res.json())
     // 1. 제너레이터 객체에 비동기 처리 결과를 전달
-    .then(user => genObj.next(user.name))
-    .then(id => genObj.next(user.id));
+    .then(user => genObj.next(user.name));
 }
 
 // 제너레이터 객체 생성
@@ -92,6 +91,6 @@ const g = (function* (){
     // 2. 비동기 처리 함수가 결과를 반환
     // 비동기 처리의 순서가 보장됨
     user = yield getUser(g, 'jeresig');
-    console.log(user, id);
+    console.log(user);
 }());
 </code></pre>
